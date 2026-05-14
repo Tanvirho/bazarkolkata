@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import { ShoppingCart, Heart, Star } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Product() {
   const [products, setProducts] = useState([]);
@@ -39,10 +40,11 @@ export default function Product() {
           </div>
         ) : (
           products.map((product, index) => (
-            <div key={index} className="group flex flex-col bg-transparent">
-              {/* Image Container */}
-              <div className="relative aspect-[3/4] bg-[#0d0d0d] overflow-hidden mb-4 rounded-sm border border-white/5 transition-all duration-700 hover:border-[#e8c99a]/30">
-                <img
+            <Link href={`/product/${product.id}`} key={index}>
+              <div className="group flex flex-col bg-transparent">
+                {/* Image Container */}
+                <div className="relative aspect-[3/4] bg-[#0d0d0d] overflow-hidden mb-4 rounded-sm border border-white/5 transition-all duration-700 hover:border-[#e8c99a]/30">
+                  <img
                   src={product.image}
                   alt={product.title}
                   className="w-full h-full object-contain p-8 mix-blend-lighten opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
@@ -77,6 +79,7 @@ export default function Product() {
                 </div>
               </div>
             </div>
+            </Link >
           ))
         )}
       </div>
